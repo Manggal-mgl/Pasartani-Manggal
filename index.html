@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#236b3b"><meta name="description" content="PasarTani - marketplace hasil panen langsung dari petani Indonesia">
+<link rel="manifest" href="manifest.json"><link rel="icon" href="icon.svg">
+<title>Pasar Tani Manggal | Hasil Panen Indonesia</title>
+<style>
+:root{--green:#236b3b;--dark:#174b2a;--lime:#e9f4e8;--bg:#f5f7f3;--ink:#1d2a20;--muted:#68756b;--line:#e1e8df}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px system-ui,-apple-system,Segoe UI,sans-serif}
+header{background:var(--green);color:white;padding:16px max(18px,calc((100% - 1100px)/2));display:flex;justify-content:space-between;align-items:center;gap:12px;position:sticky;top:0;z-index:3}
+.brand{font-weight:850;font-size:22px;letter-spacing:-.7px}.brand span{color:#c9ef9c}.brand-wrap{display:flex;align-items:center;gap:12px}.brand-logo{width:58px;height:58px;object-fit:contain;background:#fff;border-radius:14px;padding:3px;flex:0 0 auto}header small{opacity:.85}
+main{max-width:1100px;margin:auto;padding:20px 16px 90px}.hero{background:linear-gradient(120deg,#e5f2df,#f7f8e9);border-radius:20px;padding:24px;margin-bottom:18px}
+.hero h1{font-size:clamp(24px,4vw,38px);margin:0 0 8px;color:var(--dark)}.hero p{margin:0;color:#49634d;max-width:620px}
+.contacts{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 18px}.contact-link{display:inline-flex;align-items:center;gap:8px;background:#e7f5e9;color:#174b2a;border:1px solid #c9e5cc;border-radius:12px;padding:10px 14px;text-decoration:none;font-weight:750}.contact-link:hover{background:#d8eedb}.tabs{display:flex;gap:8px;overflow:auto;margin:16px 0}.tab,button{border:0;border-radius:12px;padding:11px 15px;font-weight:700;cursor:pointer}.tab{background:white;color:#45604b;border:1px solid var(--line);white-space:nowrap}.tab.active,button.primary{background:var(--green);color:white}
+button.secondary{background:var(--lime);color:var(--dark)}button.danger{background:#fff0ee;color:#a33428}
+.panel{background:white;border:1px solid var(--line);border-radius:16px;padding:16px;margin:14px 0}.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}.toolbar input{flex:1;min-width:180px}
+input,select,textarea{width:100%;padding:12px;border:1px solid #d5dfd4;border-radius:10px;background:white;font:inherit;color:var(--ink)}label{display:block;font-weight:650;margin:10px 0 6px}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+.product{border:1px solid var(--line);border-radius:15px;overflow:hidden;background:white}.product .pic{height:130px;background:#edf4e9;display:grid;place-items:center;font-size:48px}.product .body{padding:13px}.price{font-weight:850;color:var(--green);font-size:19px}.muted{color:var(--muted);font-size:13px}.row{display:flex;gap:9px;align-items:center;justify-content:space-between}.pill{display:inline-block;background:var(--lime);color:var(--dark);padding:4px 8px;border-radius:30px;font-size:12px;font-weight:700}
+.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}.full{grid-column:1/-1}.empty{text-align:center;padding:35px;color:var(--muted)}.hidden{display:none!important}
+.notice{background:#fff8df;border:1px solid #f0df9c;padding:12px;border-radius:12px;font-size:13px;color:#65531d}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
+@media(max-width:600px){header{padding:13px 16px}.formgrid{grid-template-columns:1fr}.full{grid-column:auto}.hero{padding:19px}}
+</style>
+</head>
+<body>
+<header><div class="brand-wrap"><img class="brand-logo" src="zeus-petani.png" alt="Lambang petani Pasar Tani Manggal"><div><div class="brand">Pasar <span>Tani Manggal</span></div><small>Hasil panen Indonesia, langsung dari petani</small></div></div><button class="secondary" id="installBtn" hidden>Pasang aplikasi</button></header>
+<main>
+<section class="hero"><h1>Pasar Tani Manggal</h1><p>Tempat bertemunya petani dan pembeli. Panen lokal, peluang pasar lebih luas.</p></section>
+<section class="contacts" aria-label="Kontak WhatsApp"><a class="contact-link" href="https://wa.me/6282314890914" target="_blank" rel="noopener">💬 WhatsApp Dhava · 082314890914</a><a class="contact-link" href="https://wa.me/62895806685443" target="_blank" rel="noopener">💬 WhatsApp Uffin · 0895806685443</a></section>
+<div class="tabs">
+<button class="tab active" data-tab="market">Jelajahi</button><button class="tab" data-tab="sell">Jual Panen</button><button class="tab" data-tab="orders">Pesanan</button><button class="tab" data-tab="account">Profil & Info</button>
+</div>
+<section id="market">
+<div class="toolbar"><input id="search" placeholder="Cari beras, cabai, jagung..."><select id="category" style="max-width:180px"><option value="">Semua kategori</option><option>Palawija</option><option>Sayuran</option><option>Buah</option><option>Beras</option><option>Perkebunan</option><option>Lainnya</option></select></div>
+<div class="muted" id="count"></div><div class="grid" id="products"></div>
+</section>
+<section id="sell" class="hidden"><div class="panel"><h2>Pasang hasil panen</h2><p class="muted">Isi informasi yang jelas agar pembeli mudah menghubungi Anda.</p>
+<form id="sellForm"><div class="formgrid">
+<div><label>Nama produk *</label><input name="name" required placeholder="Contoh: Cabai rawit merah"></div>
+<div><label>Kategori *</label><select name="category" required><option value="">Pilih kategori</option><option>Palawija</option><option>Sayuran</option><option>Buah</option><option>Beras</option><option>Perkebunan</option><option>Lainnya</option></select></div>
+<div><label>Harga per satuan (Rp) *</label><input name="price" type="number" min="1" required placeholder="15000"></div>
+<div><label>Satuan *</label><select name="unit"><option>kg</option><option>kuintal</option><option>ton</option><option>ikat</option><option>karung</option><option>peti</option></select></div>
+<div><label>Stok tersedia *</label><input name="stock" type="number" min="1" required placeholder="100"></div>
+<div><label>Kota/Kabupaten, Provinsi *</label><input name="location" required placeholder="Kabupaten Magelang, Jawa Tengah"></div>
+<div><label>Nama petani/penjual *</label><input name="seller" required placeholder="Nama Anda"></div>
+<div><label>Nomor WhatsApp *</label><input name="phone" required inputmode="tel" placeholder="08xxxxxxxxxx"></div>
+<div class="full"><label>Catatan kualitas / panen</label><textarea name="notes" rows="2" placeholder="Contoh: panen hari ini, kualitas sortiran..."></textarea></div>
+</div><p class="notice">Versi awal menyimpan data di perangkat ini. Agar produk langsung terlihat oleh seluruh pengguna Indonesia, aplikasi perlu dihubungkan ke database online (panduan ada di README).</p><button class="primary" type="submit">Terbitkan produk</button></form></div></section>
+<section id="orders" class="hidden"><h2>Pesanan saya</h2><div id="orderList"></div></section>
+<section id="account" class="hidden"><div class="panel"><h2>Informasi Pasar Tani Manggal</h2><p>Pasar Tani Manggal membantu mempertemukan petani dan pembeli. Untuk tahap awal, komunikasi dan konfirmasi transaksi dilakukan langsung antara kedua pihak.</p><div class="notice"><b>Catatan pembayaran:</b> Pilihan transfer bank dan pembayaran langsung tersedia sebagai metode kesepakatan. Aplikasi ini belum memproses uang, menahan dana, atau memverifikasi transfer secara otomatis. Jangan kirim uang sebelum memeriksa penjual dan kesepakatan.</div><h3>Data aplikasi</h3><p class="muted">Produk dan pesanan pada versi demo tersimpan lokal di browser perangkat ini. Ekspor cadangan tersedia di bawah.</p><button class="secondary" id="exportBtn">Unduh cadangan data</button> <button class="danger" id="resetBtn">Hapus data lokal</button></div></section>
+<footer>Pasar Tani Manggal • Versi awal 1.0 • Dibuat untuk mendukung petani Indonesia</footer>
+</main>
+<script>
+const $=s=>document.querySelector(s);
+const seed=[
+{id:1,name:"Beras premium",category:"Beras",price:14500,unit:"kg",stock:500,location:"Klaten, Jawa Tengah",seller:"Kelompok Tani Makmur",phone:"081234567890",notes:"Gabah pilihan, siap kirim",created:Date.now()},
+{id:2,name:"Cabai merah keriting",category:"Sayuran",price:28000,unit:"kg",stock:80,location:"Magelang, Jawa Tengah",seller:"Pak Sutarno",phone:"081234567891",notes:"Panen segar",created:Date.now()},
+{id:3,name:"Jagung pipil kering",category:"Palawija",price:6200,unit:"kg",stock:1200,location:"Grobogan, Jawa Tengah",seller:"Tani Jaya",phone:"081234567892",notes:"Kadar air sesuai kesepakatan",created:Date.now()}
+];
+let products=JSON.parse(localStorage.getItem("pt_products")||"null")||seed;
+let orders=JSON.parse(localStorage.getItem("pt_orders")||"[]");
+function save(){localStorage.setItem("pt_products",JSON.stringify(products));localStorage.setItem("pt_orders",JSON.stringify(orders))}
+function money(n){return new Intl.NumberFormat("id-ID",{style:"currency",currency:"IDR",maximumFractionDigits:0}).format(n)}
+function render(){
+ const q=$("#search").value.toLowerCase(),cat=$("#category").value;
+ const list=products.filter(p=>(p.name+" "+p.location+" "+p.seller).toLowerCase().includes(q)&&(!cat||p.category===cat));
+ $("#count").textContent=list.length+" produk ditemukan";
+ $("#products").innerHTML=list.map(p=>`<article class="product"><div class="pic">${({Beras:"🌾",Palawija:"🌽",Sayuran:"🥬",Buah:"🍎",Perkebunan:"☕",Lainnya:"🧺"})[p.category]||"🧺"}</div><div class="body"><div class="row"><span class="pill">${p.category}</span><span class="muted">${p.stock} ${p.unit}</span></div><h3>${esc(p.name)}</h3><div class="price">${money(p.price)} <small class="muted">/${p.unit}</small></div><p class="muted">📍 ${esc(p.location)}<br>👨‍🌾 ${esc(p.seller)}</p><p class="muted">${esc(p.notes||"")}</p><button class="primary" onclick="buy(${p.id})">Pesan hasil panen</button></div></article>`).join("")||'<div class="empty">Belum ada produk yang cocok.</div>';
+ renderOrders();
+}
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+window.buy=id=>{let p=products.find(x=>x.id===id);if(!p)return;let qty=prompt(`Jumlah pesanan (${p.unit}), stok ${p.stock}:`);if(qty===null)return;qty=Number(qty);if(!Number.isFinite(qty)||qty<=0||qty>p.stock)return alert("Jumlah tidak valid atau melebihi stok.");let buyer=prompt("Nama pembeli:");if(!buyer)return;let method=prompt("Metode pembayaran: ketik TUNAI atau TRANSFER","TRANSFER");if(!method)return;method=method.toUpperCase();if(!["TUNAI","TRANSFER"].includes(method))return alert("Pilih TUNAI atau TRANSFER.");let o={id:Date.now(),product:p.name,qty,unit:p.unit,total:p.price*qty,buyer,method,status:"Menunggu konfirmasi penjual",seller:p.seller,phone:p.phone,location:p.location};orders.unshift(o);save();render();alert("Pesanan dicatat di perangkat ini. Hubungi penjual untuk konfirmasi.");window.open("https://wa.me/"+p.phone.replace(/\D/g,"").replace(/^0/,"62")+"?text="+encodeURIComponent(`Halo ${p.seller}, saya ${buyer} ingin memesan ${qty} ${p.unit} ${p.name}. Metode pembayaran: ${method}. Mohon konfirmasi.`),"_blank");};
+function renderOrders(){$("#orderList").innerHTML=orders.map(o=>`<div class="panel"><div class="row"><b>${esc(o.product)}</b><span class="pill">${esc(o.status)}</span></div><p>${o.qty} ${esc(o.unit)} • ${money(o.total)}<br>Pembeli: ${esc(o.buyer)} • Pembayaran: ${esc(o.method)}</p><p class="muted">Penjual: ${esc(o.seller)} • ${esc(o.location)}</p><a href="https://wa.me/${String(o.phone).replace(/\D/g,"").replace(/^0/,"62")}" target="_blank">Hubungi penjual via WhatsApp</a></div>`).join("")||'<div class="empty">Belum ada pesanan di perangkat ini.</div>'}
+$("#sellForm").addEventListener("submit",e=>{e.preventDefault();let d=Object.fromEntries(new FormData(e.target));let phone=d.phone.replace(/\D/g,"");if(phone.length<9)return alert("Periksa nomor WhatsApp.");products.unshift({...d,id:Date.now(),price:Number(d.price),stock:Number(d.stock),phone,created:Date.now()});save();e.target.reset();render();show("market");alert("Produk berhasil diterbitkan di perangkat ini.")});
+function show(tab){document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("active",b.dataset.tab===tab));["market","sell","orders","account"].forEach(x=>$("#"+x).classList.toggle("hidden",x!==tab));if(tab==="orders")renderOrders()}
+document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>show(b.dataset.tab));
+$("#search").oninput=render;$("#category").onchange=render;
+$("#exportBtn").onclick=()=>{let blob=new Blob([JSON.stringify({products,orders},null,2)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="cadangan-pasartani.json";a.click();URL.revokeObjectURL(a.href)};
+$("#resetBtn").onclick=()=>{if(confirm("Hapus semua produk dan pesanan lokal?")){localStorage.removeItem("pt_products");localStorage.removeItem("pt_orders");products=seed;orders=[];save();render()}};
+let deferred;window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferred=e;$("#installBtn").hidden=false});$("#installBtn").onclick=async()=>{if(deferred){deferred.prompt();await deferred.userChoice;deferred=null;$("#installBtn").hidden=true}else alert("Gunakan menu browser lalu pilih Tambahkan ke layar utama.")};
+if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+render();
+</script>
+</body></html>
